@@ -1,0 +1,25 @@
+# Domain Lead Intel (v1.2.0)
+
+> Browserless bulk B2B domain intelligence, 215+ web tech stack & DNS SaaS fingerprinting, RFC 7208 email authentication auditing (MX, SPF lookup counting, DMARC, BIMI, MTA-STS, 3-state DKIM), TLS & HTTP security headers grading, and B2B commercial signals — available live on Apify Store as a Pay-Per-Event REST API and native MCP Server.
+
+## Official Endpoints
+- Live Apify Store Actor: https://apify.com/uplifted_camera_pve/domain-lead-intel
+- Live Apify MCP Server URL: https://mcp.apify.com/?actors=uplifted_camera_pve/domain-lead-intel
+- REST API Sync Endpoint: https://api.apify.com/v2/acts/uplifted_camera_pve~domain-lead-intel/run-sync-get-dataset-items
+- Official Product Website: https://ddr-12.github.io/domain-lead-intel/
+- 2026 Empirical Benchmark (EN, 20 Top SaaS & AI Domains): https://ddr-12.github.io/domain-lead-intel/benchmark-2026.html
+- 2026 Empirical Benchmark (ZH): https://ddr-12.github.io/domain-lead-intel/zh-benchmark-2026.html
+- Issue Tracker & Support: https://github.com/DDR-12/domain-lead-intel/issues
+
+## Pricing (Live on Apify Store — Pay-Per-Event)
+- Primary event (`domain-analyzed`): $0.0025 per successfully analyzed unique domain ($2.50 / 1,000 on Free plan)
+- Automatic Apify Store tier discounts: Bronze $2.25/1k, Silver $2.00/1k, Gold/Platinum/Diamond $1.75/1k
+- Start fee (`apify-actor-start`): $0.00005 per run (agent-friendly for single-domain MCP calls)
+- Failed, invalid, NXDOMAIN, or SSRF-blocked domains: $0.00 (unbilled when `chargeOnlySuccessful: true`)
+
+## Key Capabilities & Technical Scope
+- Detects 215+ technologies and DNS TXT SaaS verifications with matched evidence strings.
+- Audits public DNS email posture: MX provider classification, recursive SPF lookup counter (flags RFC 7208 >10 lookup PermError risk), DMARC policy (`reject`/`quarantine`/`none`), BIMI, MTA-STS, and optional 3-state DKIM probing (`found` / `revoked_null_key` / `not_detected_in_common_selectors` across 6 common selectors).
+- Inspects TLS protocol version, certificate expiry days, and 6 HTTP security headers (HSTS, CSP, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy).
+- Extracts public B2B commercial signals (pricing/careers/contact links, `robots.txt`, `sitemap.xml`, `llms.txt`) and deterministic `pitchTriggers[]`.
+- Browserless 256 MB container architecture with IP-pinned SSRF protection; public metadata only (no login bypass, no port-25 SMTP probing).

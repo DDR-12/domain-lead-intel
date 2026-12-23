@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>2026 Empirical Audit: 20 Top B2B SaaS &amp; AI Domains (SPF, DMARC, DKIM &amp; Security Headers) — Domain Lead Intel</title>
+  <meta name="description" content="Live empirical audit of 20 major public B2B SaaS and AI domains in 8.58s: 20/20 enforce DMARC, only 4/20 publish MTA-STS, and 5/20 sit at the RFC 7208 9–10 SPF lookup cliff." />
+  <link rel="canonical" href="https://ddr-12.github.io/domain-lead-intel/benchmark-2026.html" />
+  <meta property="og:title" content="2026 Empirical Audit: 20 Top B2B SaaS &amp; AI Domains (SPF, DMARC, DKIM &amp; Security Headers)" />
+  <meta property="og:description" content="Measured live with Domain Lead Intel v1.2.0: 100% DMARC enforcement, 20% MTA-STS adoption, and 25% of top SaaS domains at >=9/10 RFC 7208 SPF lookups." />
+  <meta property="og:type" content="article" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f6b5d'/%3E%3Crect x='6' y='6' width='8' height='8' rx='2' fill='%23ffffff'/%3E%3Crect x='18' y='6' width='8' height='8' rx='2' fill='%23ffffff' fill-opacity='0.65'/%3E%3Crect x='6' y='18' width='8' height='8' rx='2' fill='%23ffffff' fill-opacity='0.65'/%3E%3Crect x='18' y='18' width='8' height='8' rx='2' fill='%23ffffff'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "2026 Empirical Audit: 20 Top B2B SaaS & AI Domains for SPF, DMARC, DKIM & Security Headers",
+        "datePublished": "2026-12-23",
+        "dateModified": "2026-12-23",
+        "url": "https://ddr-12.github.io/domain-lead-intel/benchmark-2026.html",
+        "description": "Browserless Python empirical audit of 20 public SaaS and AI domains measuring RFC 7208 SPF lookups, DMARC enforcement, 3-state DKIM, MTA-STS, BIMI, TLS 1.3, and HTTP security headers."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What percentage of top B2B SaaS domains enforce DMARC vs MTA-STS in late 2026?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "In our live December 23, 2026 audit of 20 major public SaaS and AI domains, 20/20 (100%) enforced DMARC (reject or quarantine), while only 4/20 (20%) published MTA-STS and 11/20 (55%) published BIMI."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does Domain Lead Intel report 3-state DKIM instead of pass/fail?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Because DKIM selectors are domain-specific and non-enumerable over public DNS. Distinguishing found, revoked_null_key (RFC 7505), and not_detected_in_common_selectors prevents false-negative deliverability claims."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    .report-wrap { max-width: 920px; margin: 0 auto; padding: 2.5rem 0 4rem; }
+    .disclosure-box { background: #f2f1eb; border-left: 4px solid #0f6b5d; padding: 1rem 1.25rem; border-radius: 6px; font-size: 0.92rem; color: #3f3f46; margin: 1.5rem 0; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin: 1.5rem 0 2rem; }
+    .kpi-card { background: #ffffff; border: 1px solid #e4e4e7; border-radius: 10px; padding: 1rem 1.15rem; }
+    .kpi-card strong { display: block; font-size: 1.55rem; color: #0f6b5d; font-family: 'Plus Jakarta Sans', sans-serif; }
+    .kpi-card span { font-size: 0.85rem; color: #52525b; }
+    .chart-frame { background: #ffffff; border: 1px solid #e4e4e7; border-radius: 12px; padding: 1rem; margin: 1.5rem 0 2rem; overflow-x: auto; }
+    .chart-frame img { width: 100%; height: auto; display: block; }
+    .table-scroll { overflow-x: auto; border: 1px solid #e4e4e7; border-radius: 10px; background: #ffffff; margin: 1.5rem 0 2rem; }
+    .data-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    .data-table th, .data-table td { padding: 0.65rem 0.75rem; border-bottom: 1px solid #eceae3; text-align: left; white-space: nowrap; }
+    .data-table th { background: #f5f4ef; font-weight: 600; color: #18181b; }
+    .pill-warn { color: #b45309; font-weight: 600; }
+    .report-section { margin-top: 2.25rem; }
+    .report-section h2 { font-size: 1.4rem; margin-bottom: 0.8rem; }
+    .report-section ul, .report-section ol { padding-left: 1.35rem; line-height: 1.75; }
+    .report-nav-wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1.25rem; padding: 0.85rem 0; }
+    .report-nav { display: flex; flex-wrap: wrap; gap: 0.6rem 1.15rem; list-style: none; margin: 0; padding: 0; font-size: 0.92rem; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container report-nav-wrap">
+      <a class="brand" href="./index.html">Domain Lead Intel</a>
+      <ul class="report-nav">
+        <li><a href="./index.html">Product Overview</a></li>
+        <li><a href="./benchmark-2026.html"><strong>2026 Benchmark (EN)</strong></a></li>
+        <li><a href="./zh-benchmark-2026.html">中文实测报告</a></li>
+        <li><a href="./privacy.html">Privacy</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="container report-wrap">
+    <span class="section-label">Empirical Benchmark Report · Measured Live 2026-12-23 UTC</span>
+    <h1 style="margin-top:0.5rem;">We Audited 20 Top B2B SaaS &amp; AI Domains for SPF, DMARC, DKIM &amp; Security Headers in 8.58s</h1>
+
+    <div class="disclosure-box">
+      <strong>Transparency &amp; AI-Assistance Disclosure:</strong> All metrics below were measured live on <strong>2026-12-23T05:27:42Z</strong> by our deterministic pure-Python audit engine (Domain Lead Intel v1.2.0, zero headless browser, IP-pinned SSRF protection). Table formatting and prose were assisted by AI and programmatically verified against the raw JSON output. This audit evaluates <strong>public DNS and HTTP posture only</strong> — it does not test SMTP inbox placement or custom unprobed DKIM selectors.
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card"><strong>20 / 20</strong><span>DMARC Enforced (reject / quarantine)</span></div>
+      <div class="kpi-card"><strong>4 / 20 (20%)</strong><span>MTA-STS Published</span></div>
+      <div class="kpi-card"><strong>5 / 20 (25%)</strong><span>Sitting at ≥9/10 SPF Lookup Cliff</span></div>
+      <div class="kpi-card"><strong>8.58 s</strong><span>Total Concurrent Audit Runtime</span></div>
+    </div>
+
+    <div class="chart-frame">
+      <img src="./saas_20_email_security_benchmark.svg" alt="Empirical Audit Chart of 20 B2B SaaS and AI Domains" />
+    </div>
+
+    <section class="report-section">
+      <h2>Key Engineering Findings (n = 20 Public Domains)</h2>
+      <ol>
+        <li><strong>The RFC 7208 10-Lookup SPF Cliff Hits Top Tech Brands:</strong> Average recursive SPF lookups reached <strong>5.1 / 10</strong>, with five major companies — <code>apify.com</code> (10/10), <code>vercel.com</code> (10/10), <code>webflow.com</code> (10/10), <code>zapier.com</code> (9/10), and <code>datadoghq.com</code> (9/10) — one SaaS include away from an RFC 7208 <code>PermError</code>.</li>
+        <li><strong>DMARC Enforcement Is 100%, Yet MTA-STS Lags at 20%:</strong> All 20 domains enforce DMARC (<code>reject</code>: 16, <code>quarantine</code>: 4), and 11/20 publish BIMI, but 16/20 still lack MTA-STS downgrade protection.</li>
+        <li><strong>HTTP Security Headers Show Clear Gaps:</strong> TLS 1.3 and HSTS reached 20/20, CSP reached 17/20 (85%), while <code>Permissions-Policy</code> appeared on only 2/20 (10%).</li>
+        <li><strong>Honest 3-State DKIM Prevents False-Negative Sales Outreach:</strong> Common selector probing found active keys on 18/20 domains and returned <code>not_detected_in_common_selectors</code> on 2/20 (<code>notion.so</code>, <code>slack.com</code>) — never falsely claiming DKIM is absent.</li>
+      </ol>
+    </section>
+
+    <section class="report-section">
+      <h2>Full 20-Domain Live Benchmark Table (2026-12-23 UTC)</h2>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Domain</th>
+              <th>Email Provider</th>
+              <th>SPF Lookups</th>
+              <th>DMARC</th>
+              <th>DKIM Probe</th>
+              <th>MTA-STS</th>
+              <th>CSP</th>
+              <th>Email / Sec</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>apify.com</code></td><td>Google Workspace</td><td class="pill-warn">10/10 (-all)</td><td><code>reject</code></td><td><code>found</code></td><td>Yes</td><td>Yes</td><td>A / B</td></tr>
+            <tr><td><code>stripe.com</code></td><td>Google Workspace</td><td>7/10 (~all)</td><td><code>reject</code></td><td><code>found</code></td><td>No</td><td>Yes</td><td>B / A</td></tr>
+            <tr><td><code>cloudflare.com</code></td><td>Custom / Self-Hosted</td><td>7/10 (-all)</td><td><code>reject</code></td><td><code>found</code></td><td>Yes</td><td>Yes</td><td>A / A</td></tr>
+            <tr><td><code>gitlab.com</code></td><td>Google Workspace</td><td>1/10 (~all)</td><td><code>reject</code></td><td><code>found</code></td><td>No</td><td>Yes</td><td>B / A</td></tr>
+            <tr><td><code>vercel.com</code></td><td>Google Workspace</td><td class="pill-warn">10/10 (~all)</td><td><code>quarantine</code></td><td><code>found</code></td><td>No</td><td>Yes</td><td>B / A</td></tr>
+            <tr><td><code>supabase.com</code></td><td>Google Workspace</td><td>2/10 (~all)</td><td><code>reject</code></td><td><code>found</code></td><td>No</td><td>Yes</td><td>B / A</td></tr>
+            <tr><td><code>openai.com</code></td><td>Google Workspace</td><td>7/10 (-all)</td><td><code>reject</code></td><td><code>found</code></td><td>No</td><td>Yes</td><td>A / C</td></tr>
+            <tr><td><code>anthropic.com</code></td><td>Google Workspace</td><td>1/10 (~all)</td><td><code>reject</code></td><td><code>found</code></td><td>No</td><td>Yes</td><td>B / B</td></tr>
+            <tr><td><code>n8n.io</code></td><td>Google Workspace</td><td>8/10 (-all)</td><td><code>reject</code></td><td><code>found</code></td><td>No</td><td>No</td><td>A / C</td></tr>
+            <tr><td><code>zapier.com</code></td><td>Google Workspace</td><td class="pill-warn">9/10 (-all)</td><td><code>reject</code></td><td><code>found</code></td><td>Yes</td><td>Yes</td><td>A / A</td></tr>
+            <tr><td><code>linear.app</code></td><td>Google Workspace</td><td>4/10 (~all)</td><td><code>reject</code></td><td><code>found</code></td><td>No</td><td>Yes</td><td>A / B</td></tr>
+            <tr><td><code>notion.so</code></td><td>None / Custom</td><td>0/10 (~all)</td><td><code>quarantine</code></td><td><code>not_detected_in_common_selectors</code></td><td>No</td><td>Yes</td><td>C / C</td></tr>
+            <tr><td><code>webflow.com</code></td><td>Google Workspace</td><td class="pill-warn">10/10 (?all)</td><td><code>reject</code></td><td><code>found</code></td><td>No</td><td>Yes</td><td>B / A</td></tr>
+            <tr><td><code>hubspot.com</code></td><td>Google Workspace</td><td>4/10 (n/a)</td><td><code>reject</code></td><td><code>found</code></td><td>No</td><td>Yes</td><td>B / A</td></tr>
+            <tr><td><code>shopify.com</code></td><td>Google Workspace</td><td>4/10 (~all)</td><td><code>reject</code></td><td><code>found</code></td><td>No</td><td>Yes</td><td>A / B</td></tr>
+            <tr><td><code>datadoghq.com</code></td><td>Google Workspace</td><td class="pill-warn">9/10 (~all)</td><td><code>reject</code></td><td><code>found</code></td><td>No</td><td>Yes</td><td>B / A</td></tr>
+            <tr><td><code>figma.com</code></td><td>Google Workspace</td><td>4/10 (-all)</td><td><code>quarantine</code></td><td><code>found</code></td><td>No</td><td>Yes</td><td>B / B</td></tr>
+            <tr><td><code>slack.com</code></td><td>Google Workspace</td><td>3/10 (-all)</td><td><code>reject</code></td><td><code>not_detected_in_common_selectors</code></td><td>No</td><td>Yes</td><td>A / B</td></tr>
+            <tr><td><code>postman.com</code></td><td>Google Workspace</td><td>1/10 (~all)</td><td><code>quarantine</code></td><td><code>found</code></td><td>Yes</td><td>No</td><td>A / C</td></tr>
+            <tr><td><code>wordpress.org</code></td><td>Custom / Self-Hosted</td><td>1/10 (-all)</td><td><code>reject</code></td><td><code>found</code></td><td>No</td><td>No</td><td>A / D</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="report-section">
+      <h2>Run This Audit on Your Own Domain Lists</h2>
+      <p><strong>Domain Lead Intel v1.2.0</strong> is now live on <strong>Apify Store</strong> (Pay-Per-Event starting at <strong>$2.50 / 1,000 domains</strong>, with automatic Apify Store tier discounts down to $1.75 / 1,000, plus native MCP support for Claude, Cursor, and Windsurf):</p>
+      <div class="btn-row" style="margin-top:1rem;">
+        <a class="btn btn-primary" href="https://apify.com/uplifted_camera_pve/domain-lead-intel" target="_blank" rel="noopener noreferrer">Run Live on Apify Store</a>
+        <a class="btn btn-secondary" href="./index.html#demo">Open Interactive JSON Demo</a>
+        <a class="btn btn-secondary" href="https://github.com/DDR-12/domain-lead-intel/issues" target="_blank" rel="noopener noreferrer">Request Features / Support</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
