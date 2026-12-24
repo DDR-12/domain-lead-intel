@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ddr-12.github.io/domain-lead-intel/sitemap.xml

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>2026 实测 20 家头部 SaaS 与 AI 官网：SPF/DMARC/DKIM 与安全头体检报告 — Domain Lead Intel</title>
+  <meta name="description" content="纯 Python 零依赖实测 20 家全球头部 SaaS 与 AI 官网（耗时 8.58 秒）：DMARC 强执行 20/20，但仅 4/20 部署 MTA-STS，5 家处于 RFC 7208 SPF 10 次查询红线临界区。" />
+  <link rel="canonical" href="https://ddr-12.github.io/domain-lead-intel/zh-benchmark-2026.html" />
+  <meta property="og:title" content="2026 实测 20 家头部 SaaS 与 AI 官网：SPF/DMARC/DKIM 与网站安全头体检" />
+  <meta property="og:description" content="8.58 秒无浏览器实时采集，附完整实测数据表与本地自部署纯 Python CLI + MCP 套件介绍。" />
+  <meta property="og:type" content="article" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f6b5d'/%3E%3Crect x='6' y='6' width='8' height='8' rx='2' fill='%23ffffff'/%3E%3Crect x='18' y='6' width='8' height='8' rx='2' fill='%23ffffff' fill-opacity='0.65'/%3E%3Crect x='6' y='18' width='8' height='8' rx='2' fill='%23ffffff' fill-opacity='0.65'/%3E%3Crect x='18' y='18' width='8' height='8' rx='2' fill='%23ffffff'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css" />
+  <style>
+    .report-wrap { max-width: 920px; margin: 0 auto; padding: 2.5rem 0 4rem; }
+    .disclosure-box { background: #f2f1eb; border-left: 4px solid #0f6b5d; padding: 1rem 1.25rem; border-radius: 6px; font-size: 0.92rem; color: #3f3f46; margin: 1.5rem 0; line-height: 1.7; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin: 1.5rem 0 2rem; }
+    .kpi-card { background: #ffffff; border: 1px solid #e4e4e7; border-radius: 10px; padding: 1rem 1.15rem; }
+    .kpi-card strong { display: block; font-size: 1.5rem; color: #0f6b5d; }
+    .kpi-card span { font-size: 0.85rem; color: #52525b; }
+    .chart-frame { background: #ffffff; border: 1px solid #e4e4e7; border-radius: 12px; padding: 1rem; margin: 1.5rem 0 2rem; overflow-x: auto; }
+    .chart-frame img { width: 100%; height: auto; display: block; }
+    .table-scroll { overflow-x: auto; border: 1px solid #e4e4e7; border-radius: 10px; background: #ffffff; margin: 1.5rem 0 2rem; }
+    .data-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    .data-table th, .data-table td { padding: 0.65rem 0.75rem; border-bottom: 1px solid #eceae3; text-align: left; white-space: nowrap; }
+    .data-table th { background: #f5f4ef; font-weight: 600; color: #18181b; }
+    .pill-warn { color: #b45309; font-weight: 600; }
+    .report-section { margin-top: 2.25rem; line-height: 1.8; }
+    .report-section h2 { font-size: 1.35rem; margin-bottom: 0.75rem; }
+    .kit-box { background: #ffffff; border: 1px solid #d4d4d8; border-radius: 12px; padding: 1.5rem; margin-top: 1.5rem; }
+    .report-nav-wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1.25rem; padding: 0.85rem 0; }
+    .report-nav { display: flex; flex-wrap: wrap; gap: 0.6rem 1.15rem; list-style: none; margin: 0; padding: 0; font-size: 0.92rem; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container report-nav-wrap">
+      <a class="brand" href="./index.html">Domain Lead Intel</a>
+      <ul class="report-nav">
+        <li><a href="./index.html">产品主页 (EN)</a></li>
+        <li><a href="./benchmark-2026.html">英文基准报告</a></li>
+        <li><a href="./zh-benchmark-2026.html"><strong>中文实测报告</strong></a></li>
+        <li><a href="./privacy.html">隐私政策</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="container report-wrap">
+    <span class="section-label">2026 公开实测专题 · 2026-12-23 UTC 实时采集</span>
+    <h1 style="margin-top:0.5rem;">实测 20 家头部 SaaS 与 AI 官网：仅 8.58 秒跑完 SPF/DMARC/DKIM 与安全头体检，发现这 4 个高频隐患</h1>
+
+    <div class="disclosure-box">
+      <strong>合规与 AI 辅助声明（依据《人工智能生成合成内容标识办法》GB 45438-2025）：</strong>本文全部实测数据均于 <strong>2026-12-23T05:27:42Z</strong> 通过确定性纯 Python 检测引擎（Domain Lead Intel v1.2.0）对公开 DNS 与 HTTPS 响应实时采集生成；图文排版与摘要由 AI 辅助整理并经程序化数据一致性核验。本文仅评估公开 DNS 与 HTTP 安全姿态，不等同于实际 SMTP 进箱率，也不对未探测自定义 DKIM 选择器作缺失结论。
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card"><strong>20 / 20 (100%)</strong><span>DMARC 强执行（reject / quarantine）</span></div>
+      <div class="kpi-card"><strong>4 / 20 (20%)</strong><span>已部署 MTA-STS 防降级窃听</span></div>
+      <div class="kpi-card"><strong>5 / 20 (25%)</strong><span>逼近 SPF 10 次递归查询红线</span></div>
+      <div class="kpi-card"><strong>8.58 秒</strong><span>纯 Python 无浏览器并发耗时</span></div>
+    </div>
+
+    <div class="chart-frame">
+      <img src="./saas_20_email_security_benchmark.svg" alt="20 家头部 SaaS 与 AI 域名实测基准柱状图" />
+    </div>
+
+    <section class="report-section">
+      <h2>四大高频工程隐患（外贸开发信与 B2B 增长团队必查）</h2>
+      <ol>
+        <li><strong>SPF 10 次递归查询悬崖（RFC 7208）：</strong>平均查询已达 <strong>5.1 次</strong>，其中 <code>apify.com</code>（10/10）、<code>vercel.com</code>（10/10）、<code>webflow.com</code>（10/10）、<code>zapier.com</code>（9/10）、<code>datadoghq.com</code>（9/10）5 家已处临界边缘，再接入一个营销/工单平台就可能触发 <code>PermError</code> 退信。</li>
+        <li><strong>DMARC 已普及，但 MTA-STS 与 BIMI 存在明显空白：</strong>20/20 启用 DMARC 强执行，11/20 部署 BIMI，但 16/20（80%）尚未部署 MTA-STS。</li>
+        <li><strong>HTTP 安全头分化明显：</strong>TLS 1.3 与 HSTS 为 20/20，CSP 为 17/20（85%），而 <code>Permissions-Policy</code> 仅 2/20（10%）。</li>
+        <li><strong>三态 DKIM 判定避免误报：</strong>常见选择器探测命中 18/20，对未命中常见选择器的 <code>notion.so</code> 与 <code>slack.com</code> 如实标注 <code>not_detected_in_common_selectors</code>，杜绝外贸/安全顾问拿错误结论做客户提案。</li>
+      </ol>
+    </section>
+
+    <section class="report-section">
+      <h2>前 10 家实测样本明细（完整 20 家见英文报告页）</h2>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>域名</th>
+              <th>邮件服务商</th>
+              <th>SPF 查询</th>
+              <th>DMARC</th>
+              <th>MTA-STS</th>
+              <th>CSP</th>
+              <th>邮件 / 安全评级</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>apify.com</code></td><td>Google Workspace</td><td class="pill-warn">10/10 (-all)</td><td><code>reject</code></td><td>是</td><td>是</td><td>A / B</td></tr>
+            <tr><td><code>stripe.com</code></td><td>Google Workspace</td><td>7/10 (~all)</td><td><code>reject</code></td><td>否</td><td>是</td><td>B / A</td></tr>
+            <tr><td><code>cloudflare.com</code></td><td>自建/定制</td><td>7/10 (-all)</td><td><code>reject</code></td><td>是</td><td>是</td><td>A / A</td></tr>
+            <tr><td><code>gitlab.com</code></td><td>Google Workspace</td><td>1/10 (~all)</td><td><code>reject</code></td><td>否</td><td>是</td><td>B / A</td></tr>
+            <tr><td><code>vercel.com</code></td><td>Google Workspace</td><td class="pill-warn">10/10 (~all)</td><td><code>quarantine</code></td><td>否</td><td>是</td><td>B / A</td></tr>
+            <tr><td><code>supabase.com</code></td><td>Google Workspace</td><td>2/10 (~all)</td><td><code>reject</code></td><td>否</td><td>是</td><td>B / A</td></tr>
+            <tr><td><code>openai.com</code></td><td>Google Workspace</td><td>7/10 (-all)</td><td><code>reject</code></td><td>否</td><td>是</td><td>A / C</td></tr>
+            <tr><td><code>anthropic.com</code></td><td>Google Workspace</td><td>1/10 (~all)</td><td><code>reject</code></td><td>否</td><td>是</td><td>B / B</td></tr>
+            <tr><td><code>n8n.io</code></td><td>Google Workspace</td><td>8/10 (-all)</td><td><code>reject</code></td><td>否</td><td>否</td><td>A / C</td></tr>
+            <tr><td><code>zapier.com</code></td><td>Google Workspace</td><td class="pill-warn">9/10 (-all)</td><td><code>reject</code></td><td>是</td><td>是</td><td>A / A</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="report-section">
+      <div class="kit-box">
+        <span class="section-label">Domain Lead Intel v1.2.0 · 本地自部署工具套件</span>
+        <h2 style="margin-top:0.4rem;">零依赖纯 Python 批量 CLI + 本地 Stdio MCP Server</h2>
+        <p>面向外贸获客团队、邮件送达顾问、运维安全工程师及 Claude Desktop / Cursor 用户：0 第三方 pip 依赖、0 API 密钥、内置 IP 固定 SSRF 防护，一键导出中文 Excel 无乱码 CSV（UTF-8 BOM）与 Markdown 体检简报，并附 AI 可读 <code>SETUP.md</code> 60 秒完成配置。</p>
+        <p style="font-size:0.9rem;color:#52525b;"><em>官方创作者主页（爱发电，支持微信/支付宝）：<a href="https://afdian.com/a/autonomous" target="_blank" rel="noopener">https://afdian.com/a/autonomous</a></em></p>
+        <div class="btn-row" style="margin-top:1rem;">
+          <a class="btn btn-primary" href="https://afdian.com/a/autonomous" target="_blank" rel="noopener">访问爱发电创作者主页（获取自部署套件）</a>
+          <a class="btn btn-secondary" href="./index.html#demo">查看在线交互 JSON 演示</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
